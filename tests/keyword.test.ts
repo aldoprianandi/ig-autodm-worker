@@ -45,4 +45,12 @@ describe("commentMatchesKeyword", () => {
       )
     ).toBe(true);
   });
+
+  it("matches non-Latin Unicode keywords including Arabic orthography and diacritics", () => {
+    expect(commentMatchesKeyword("ممكن ترسل الدليل الآن؟", "الدليل")).toBe(true);
+    expect(commentMatchesKeyword("أَرْسِلْ لِي إِعْلَانَ الدَّوْرَةِ", "اعلان الدوره")).toBe(true);
+    expect(commentMatchesKeyword("تعليق مختلف تماماً", "الدليل")).toBe(false);
+    expect(commentMatchesKeyword("ガイドをお願いします", "ガイド")).toBe(false);
+    expect(commentMatchesKeyword("ガイド ください", "ガイド")).toBe(true);
+  });
 });

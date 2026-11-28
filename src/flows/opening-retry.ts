@@ -2,8 +2,12 @@ export function isOpeningRetryComment(text: string): boolean {
   const normalized = text
     .toLowerCase()
     .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, "")
+    .replace(/ٱ/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
   if (!normalized) return false;
@@ -43,6 +47,12 @@ export function isOpeningRetryComment(text: string): boolean {
     "did not get",
     "nothing received",
     "cant see",
-    "can t see"
+    "can t see",
+    "لم تصل",
+    "ما وصل",
+    "ما وصلني",
+    "لم يصلني",
+    "مفيش رساله",
+    "ما جاني"
   ].some((phrase) => normalized.includes(phrase));
 }
