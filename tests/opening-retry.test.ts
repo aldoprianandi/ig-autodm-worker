@@ -15,6 +15,11 @@ describe("isOpeningRetryComment", () => {
     expect(isOpeningRetryComment("can't see it in my inbox")).toBe(true);
   });
 
+  it("recognizes Arabic comments from users whose DM did not arrive", () => {
+    expect(isOpeningRetryComment("لم تصلني الرسالة في الخاص")).toBe(true);
+    expect(isOpeningRetryComment("مفيش رسالة وصلت")).toBe(true);
+  });
+
   it("does not treat normal comments or trigger comments as opening retries", () => {
     expect(isOpeningRetryComment("PROMPT")).toBe(false);
     expect(isOpeningRetryComment("makasih min")).toBe(false);
